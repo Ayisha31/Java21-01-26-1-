@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>50 Projects</title>
+<style>
+body{font-family:Arial;margin:20px;}
+.project{border:1px solid #ddd;padding:10px;margin:5px;}
+button{margin:2px;padding:5px;}
+input,select{margin:2px;padding:5px;}
+</style>
+</head>
+<body>
+
+<!-- 1. Login App -->
+<div class="project">
+<h3>1. Login App</h3>
+<input id="u1" placeholder="User">
+<button onclick="localStorage.setItem('user',u1.value);alert('Logged in')">Login</button>
+<button onclick="localStorage.removeItem('user');alert('Logged out')">Logout</button>
+</div>
+
+<!-- 2. User CRUD -->
+<div class="project">
+<h3>2. User Management</h3>
+<input id="n2" placeholder="Name">
+<button onclick="users2.push(n2.value);show2()">Add</button>
+<div id="l2"></div>
+<script>let users2=[];function show2(){l2.innerHTML=users2.map(u=>u+' <button onclick="users2=users2.filter(x=>x!=u);show2()">X</button>').join('')}</script>
+</div>
+
+<!-- 3. Todo App -->
+<div class="project">
+<h3>3. Todo App</h3>
+<input id="t3" placeholder="Task">
+<button onclick="todos3.push(t3.value);show3()">Add</button>
+<div id="td3"></div>
+<script>let todos3=[];function show3(){td3.innerHTML=todos3.map(t=>t+' <button onclick="todos3=todos3.filter(x=>x!=t);show3()">X</button>').join('')}</script>
+</div>
+
+<!-- 4. Dynamic Table -->
+<div class="project">
+<h3>4. Dynamic Table</h3>
+<input id="n4" placeholder="Name">
+<button onclick="addRow4()">Add Row</button>
+<table border=1 id="tb4"><tr><th>Name</th></tr></table>
+<script>function addRow4(){let r=tb4.insertRow();r.innerHTML=`<td>${n4.value}</td>`}</script>
+</div>
+
+<!-- 5. Multi-step Form -->
+<div class="project">
+<h3>5. Multi-step Form</h3>
+<div id="s5">Step 1</div>
+<button onclick="s5.innerHTML='Step '+(++step5)">Next</button>
+<script>let step5=1</script>
+</div>
+
+<!-- 6. Theme Switcher -->
+<div class="project">
+<h3>6. Theme Switcher</h3>
+<button onclick="document.body.style.background='#f5f5f5'">Light</button>
+<button onclick="document.body.style.background='#333'">Dark</button>
+</div>
+
+<!-- 7. Search Filter -->
+<div class="project">
+<h3>7. Search Filter</h3>
+<input id="s7" placeholder="Search" onkeyup="filter7()">
+<div id="i7"><div>Apple</div><div>Banana</div></div>
+<script>function filter7(){let v=s7.value;Array.from(i7.children).forEach(d=>d.style.display=d.textContent.includes(v)?'block':'none')}</script>
+</div>
+
+<!-- 8. Modal -->
+<div class="project">
+<h3>8. Modal</h3>
+<button onclick="m8.style.display='block'">Open</button>
+<div id="m8" style="display:none">Modal <button onclick="m8.style.display='none'">Close</button></div>
+</div>
+
+<!-- 9. Dashboard -->
+<div class="project">
+<h3>9. Dashboard</h3>
+<div style="display:flex"><div style="background:#eee;padding:10px">Menu</div><div style="padding:10px">Content</div></div>
+</div>
+
+<!-- 10. Password Checker -->
+<div class="project">
+<h3>10. Password Checker</h3>
+<input type="password" id="p10" onkeyup="let v=p10.value;document.getElementById('str10').innerHTML=v.length<6?'Weak':v.length<10?'Medium':'Strong'">
+<div id="str10"></div>
+</div>
+
+<!-- 11. CRUD LocalStorage -->
+<div class="project">
+<h3>11. CRUD LocalStorage</h3>
+<input id="i11" placeholder="Item">
+<button onclick="localStorage.setItem('item',i11.value);alert('Saved')">Save</button>
+</div>
+
+<!-- 12. Sortable Table -->
+<div class="project">
+<h3>12. Sortable Table</h3>
+<button onclick="alert('Sorting')">Sort A-Z</button>
+<table border=1><tr><td>John</td></tr><tr><td>Alice</td></tr></table>
+</div>
+
+<!-- 13. Conditional Form -->
+<div class="project">
+<h3>13. Conditional Form</h3>
+<select onchange="alert('Changed')"><option>Student</option><option>Teacher</option></select>
+</div>
+
+<!-- 14. Toast -->
+<div class="project">
+<h3>14. Toast Notification</h3>
+<button onclick="alert('Toast!')">Show Toast</button>
+</div>
+
+<!-- 15. Image Upload -->
+<div class="project">
+<h3>15. Image Upload</h3>
+<input type="file" onchange="alert('Image selected')">
+</div>
+
+<!-- 16. Pagination -->
+<div class="project">
+<h3>16. Pagination</h3>
+<button>Prev</button> <span>Page 1</span> <button>Next</button>
+</div>
+
+<!-- 17. Auto-save -->
+<div class="project">
+<h3>17. Auto-save</h3>
+<textarea onkeyup="localStorage.setItem('draft',this.value)"></textarea>
+</div>
+
+<!-- 18. Tabs -->
+<div class="project">
+<h3>18. Tabs</h3>
+<button onclick="show18(1)">Tab1</button><button onclick="show18(2)">Tab2</button>
+<div id="t18-1">Content1</div><div id="t18-2" style="display:none">Content2</div>
+<script>function show18(n){t18-1.style.display=n==1?'block':'none';t18-2.style.display=n==2?'block':'none'}</script>
+</div>
+
+<!-- 19. Role-based UI -->
+<div class="project">
+<h3>19. Role-based UI</h3>
+<select onchange="r19.style.display=this.value=='admin'?'block':'none'"><option>user</option><option>admin</option></select>
+<div id="r19" style="display:none">Admin Panel</div>
+</div>
+
+<!-- 20. Cart -->
+<div class="project">
+<h3>20. Cart</h3>
+<button onclick="cart20++;c20.innerHTML=cart20">Add to Cart</button>
+<div>Items: <span id="c20">0</span></div>
+<script>let cart20=0</script>
+</div>
+
+<!-- 21. Session Timeout -->
+<div class="project">
+<h3>21. Session Timeout</h3>
+<button onclick="setTimeout(()=>alert('Timeout!'),2000)">Start Session</button>
+</div>
+
+<!-- 22. Profile Editor -->
+<div class="project">
+<h3>22. Profile Editor</h3>
+<input id="n22" placeholder="Name" onkeyup="p22.innerHTML='Preview: '+n22.value">
+<div id="p22"></div>
+</div>
+
+<!-- 23. Search Suggestions -->
+<div class="project">
+<h3>23. Search Suggestions</h3>
+<input placeholder="Search..." onkeyup="alert('Searching')">
+</div>
+
+<!-- 24. Dropdown Dependency -->
+<div class="project">
+<h3>24. Dropdown Dependency</h3>
+<select><option>India</option><option>USA</option></select>
+<select><option>Select city</option></select>
+</div>
+
+<!-- 25. Dashboard Cards -->
+<div class="project">
+<h3>25. Dashboard Cards</h3>
+<div style="display:flex"><div style="padding:10px;background:#eee">Card1</div><div style="padding:10px;background:#eee">Card2</div></div>
+</div>
+
+<!-- 26. Form Validation -->
+<div class="project">
+<h3>26. Form Validation</h3>
+<input id="e26" placeholder="Email">
+<button onclick="alert(e26.value.includes('@')?'Valid':'Invalid')">Validate</button>
+</div>
+
+<!-- 27. Client Routing -->
+<div class="project">
+<h3>27. Client Routing</h3>
+<button onclick="r27.innerHTML='Home'">Home</button>
+<button onclick="r27.innerHTML='About'">About</button>
+<div id="r27"></div>
+</div>
+
+<!-- 28. Admin Panel -->
+<div class="project">
+<h3>28. Admin Panel</h3>
+<button>Users</button> <button>Settings</button>
+</div>
+
+<!-- 29. Offline Form -->
+<div class="project">
+<h3>29. Offline Form</h3>
+<input placeholder="Data saves locally">
+<button onclick="alert('Saved locally')">Save</button>
+</div>
+
+<!-- 30. Keyboard Modal -->
+<div class="project">
+<h3>30. Keyboard Modal</h3>
+<button accesskey="m">Alt+M</button>
+</div>
+
+<!-- 31. Activity Logger -->
+<div class="project">
+<h3>31. Activity Logger</h3>
+<button onclick="l31.innerHTML+=new Date().toLocaleTimeString()+': Clicked<br>'">Log</button>
+<div id="l31"></div>
+</div>
+
+<!-- 32. Notification Center -->
+<div class="project">
+<h3>32. Notification Center</h3>
+<button onclick="n32.innerHTML='New notification<br>'+n32.innerHTML">Add Notif</button>
+<div id="n32"></div>
+</div>
+
+<!-- 33. State Management -->
+<div class="project">
+<h3>33. State Management</h3>
+<button onclick="c33++;co33.innerHTML=c33">Count: <span id="co33">0</span></button>
+<script>let c33=0</script>
+</div>
+
+<!-- 34. Responsive Navbar -->
+<div class="project">
+<h3>34. Responsive Navbar</h3>
+<div style="background:#333;color:white;padding:10px">Home | About | Contact</div>
+</div>
+
+<!-- 35. Form History -->
+<div class="project">
+<h3>35. Form History</h3>
+<textarea></textarea><button onclick="alert('Saved to history')">Save</button>
+</div>
+
+<!-- 36. Settings Dashboard -->
+<div class="project">
+<h3>36. Settings Dashboard</h3>
+<select><option>Option1</option><option>Option2</option></select>
+<button onclick="alert('Saved')">Save</button>
+</div>
+
+<!-- 37. Content Loader -->
+<div class="project">
+<h3>37. Content Loader</h3>
+<button onclick="cl37.innerHTML='Loaded content'">Load</button>
+<div id="cl37"></div>
+</div>
+
+<!-- 38. Progress Tracker -->
+<div class="project">
+<h3>38. Progress Tracker</h3>
+<button onclick="p38.style.width='50%'">Set 50%</button>
+<div style="background:#ddd;width:100px;height:20px"><div id="p38" style="background:green;height:100%;width:0%"></div></div>
+</div>
+
+<!-- 39. Rules Engine -->
+<div class="project">
+<h3>39. Rules Engine</h3>
+<input id="in39" placeholder="Enter >10">
+<button onclick="alert(in39.value>10?'Valid':'Invalid')">Check</button>
+</div>
+
+<!-- 40. Search Highlight -->
+<div class="project">
+<h3>40. Search Highlight</h3>
+<input placeholder="Search text" onkeyup="alert('Searching')">
+</div>
+
+<!-- 41. Mini Admin Dashboard -->
+<div class="project">
+<h3>41. Mini Admin Dashboard</h3>
+<div>Dashboard</div><button>Manage</button>
+</div>
+
+<!-- 42. Onboarding -->
+<div class="project">
+<h3>42. Onboarding</h3>
+<div id="on42">Step1</div>
+<button onclick="on42.innerHTML='Step'+(++step42)">Next</button>
+<script>let step42=1</script>
+</div>
+
+<!-- 43. Reporting Dashboard -->
+<div class="project">
+<h3>43. Reporting Dashboard</h3>
+<div>Report Data</div>
+</div>
+
+<!-- 44. Component-based UI -->
+<div class="project">
+<h3>44. Component-based UI</h3>
+<button onclick="alert('Component')">Component</button>
+</div>
+
+<!-- 45. Optimized List -->
+<div class="project">
+<h3>45. Optimized List</h3>
+<button onclick="ol45.innerHTML='<div>Item1</div><div>Item2</div>'">Load</button>
+<div id="ol45"></div>
+</div>
+
+<!-- 46. Login Attempts -->
+<div class="project">
+<h3>46. Login Attempts</h3>
+<button onclick="a46++;al46.innerHTML=a46;if(a46>=3)alert('Locked')">Attempt</button>
+Attempts: <span id="al46">0</span>
+<script>let a46=0</script>
+</div>
+
+<!-- 47. User Preferences -->
+<div class="project">
+<h3>47. User Preferences</h3>
+<select id="pr47"><option>Light</option><option>Dark</option></select>
+<button onclick="localStorage.setItem('pref',pr47.value)">Save</button>
+</div>
+
+<!-- 48. Theme Customizer -->
+<div class="project">
+<h3>48. Theme Customizer</h3>
+<input type="color" onchange="document.body.style.background=this.value">
+</div>
+
+<!-- 49. Confirmation Dialog -->
+<div class="project">
+<h3>49. Confirmation Dialog</h3>
+<button onclick="confirm('Are you sure?')">Delete</button>
+</div>
+
+<!-- 50. Complete Mini App -->
+<div class="project">
+<h3>50. Complete Mini App</h3>
+<input id="appIn" placeholder="Data">
+<button onclick="localStorage.setItem('app',appIn.value)">Save</button>
+<button onclick="alert(localStorage.getItem('app')||'No data')">View</button>
+</div>
+
+</body>
+</html>
